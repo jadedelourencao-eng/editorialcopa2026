@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planejamento Editorial Blog H2BET — Copa do Mundo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --white: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --purple: #7b2fbe;
+    --purple-light: #a855f7;
+    --purple-bg: rgba(123,47,190,0.18);
+    --teal: #3dbfb0;
+    --muted: #444;
+    --slide-h: 100vh;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV DOTS */
+  #nav-dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(245,240,232,0.3);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .dot.active { background: var(--purple-light); transform: scale(1.5); }
+
+  /* Purple footer bar on every slide */
+  .slide::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 5px;
+    background: var(--purple);
+  }
+
+  /* SLIDES */
+  .slide {
+    min-height: var(--slide-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 80px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .slide.visible { opacity: 1; transform: translateY(0); }
+
+  /* SHARED TYPOGRAPHY */
+  .label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(11px, 1.2vw, 14px);
+    letter-spacing: 0.25em;
+    color: var(--purple-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .display {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 0.9;
+    color: var(--white);
+  }
+  .headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 72px);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--white);
+  }
+  .body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(14px, 1.4vw, 18px);
+    line-height: 1.7;
+    color: rgba(245,240,232,0.7);
+    max-width: 560px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin: 24px 0;
+  }
+
+  /* ─── SLIDE 1: COVER ─── */
+  #s1 {
+    background: var(--black);
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+  #s1 .overline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(13px, 1.5vw, 18px);
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+  #s1 .main-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+  #s1 .sub-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(44px, 9vw, 130px);
+    line-height: 0.88;
+    color: var(--white);
+    margin-top: 8px;
+  }
+  #s1 .ball {
+    width: 120px; height: 120px;
+    margin: 40px auto 0;
+    border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+    animation: spin 12s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── SLIDE 2: INTRO ─── */
+  #s2 { background: #0d0d0d; }
+  #s2 .content { max-width: 900px; }
+  #s2 .big { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(40px,6vw,88px); line-height:1; color:var(--white); margin-bottom:32px; }
+  #s2 .big span { color: var(--gold); }
+
+  /* ─── SLIDE 3: MERCADO ─── */
+  #s3 { background: var(--black); flex-direction: column; }
+  #s3 .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1100px;
+    width: 100%;
+  }
+  .stat-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+  .stat-card .number {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(52px, 6vw, 80px);
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-card .stat-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .stat-card .stat-body {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(245,240,232,0.55);
+  }
+
+  /* ─── SLIDE 4: MERCADOS FAVORITOS ─── */
+  #s4 { background: #0d0d0d; flex-direction: column; }
+  #s4 .podium {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 40px;
+  }
+  .podium-item {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    width: 220px;
+  }
+  .podium-bar {
+    width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .podium-bar-inner {
+    width: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-start; padding-top: 20px;
+  }
+  .p1 .podium-bar-inner { height: 260px; background: var(--gold); }
+  .p2 .podium-bar-inner { height: 200px; background: #888; }
+  .p3 .podium-bar-inner { height: 160px; background: #7a4a2a; }
+
+  .podium-pct {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(36px, 4vw, 52px);
+    color: var(--black);
+    font-weight: 700;
+  }
+  .podium-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: rgba(0,0,0,0.7);
+    text-align: center;
+    padding: 0 8px;
+  }
+  .podium-rank {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    margin-top: auto; margin-bottom: 10px;
+  }
+  .p1 .podium-rank { color: var(--gold); }
+  .p2 .podium-rank { color: #888; }
+  .p3 .podium-rank { color: #7a4a2a; }
+
+  /* ─── SLIDE 5: REGULAMENTAÇÃO ─── */
+  #s5 { background: var(--black); }
+  #s5 .left { flex: 1; }
+  #s5 .right { flex: 1; padding-left: 80px; }
+  #s5 .giant {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(100px, 18vw, 220px);
+    line-height: 0.85;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute;
+    left: 40px;
+  }
+  #s5 .rel-wrap { position: relative; }
+  #s5 .reg-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4.5vw, 60px);
+    line-height: 1.05;
+    letter-spacing: 0.05em;
+    position: relative; z-index: 2;
+  }
+  #s5 .implication {
+    border-left: 3px solid var(--gold);
+    padding-left: 24px;
+    margin-top: 32px;
+  }
+  #s5 .impl-item {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    display: flex; align-items: center; gap: 12px;
+  }
+  #s5 .impl-item::before { content: '→'; color: var(--gold); font-weight: bold; }
+
+  /* ─── SLIDE 6: MOTOR EDITORIAL ─── */
+  #s6 { background: #0d0d0d; flex-direction: column; }
+  #s6 .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1000px;
+    width: 100%;
+    margin-top: 40px;
+  }
+  .pillar {
+    padding: 40px 32px;
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .pillar:hover {
+    background: rgba(201,168,76,0.09);
+    border-color: rgba(201,168,76,0.5);
+  }
+  .pillar .icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  .pillar .pillar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .pillar p { font-size: 14px; line-height: 1.7; color: rgba(245,240,232,0.6); }
+
+  /* ─── SLIDE 7: FUNIL ─── */
+  #s7 { background: var(--black); flex-direction: column; }
+  #s7 .funnel-wrap {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 32px;
+  }
+  #s7 .funnel-svg { flex: 0 0 340px; }
+  #s7 .funnel-labels { flex: 1; display: flex; flex-direction: column; gap: 0; }
+  .fl-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.07);
+    transition: opacity 0.2s;
+  }
+  .fl-item:last-child { border-bottom: none; }
+  .fl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    margin-top: 5px; flex-shrink: 0;
+  }
+  .fl-item .fl-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+  .fl-item .fl-body {
+    font-size: 13px; line-height: 1.55;
+    color: rgba(245,240,232,0.55);
+  }
+
+  /* ─── SLIDE 8: NÚMEROS POR FASE ─── */
+  #s8 { background: #0a0a0a; flex-direction: column; padding: 60px; }
+  #s8 .phases-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    width: 100%;
+    margin-top: 40px;
+  }
+  .phase-card {
+    border: 1px solid rgba(245,240,232,0.1);
+    padding: 28px 20px;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .phase-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .phase-card .phase-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .phase-card .phase-big {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(48px, 5vw, 72px);
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .phase-card .phase-sub {
+    font-size: 12px;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.8;
+  }
+  .phase-card .phase-sub span { display: block; }
+
+  /* ─── SLIDE 9: TOTAL ─── */
+  #s9 { background: var(--black); text-align: center; flex-direction: column; }
+  #s9 .total-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(140px, 20vw, 260px);
+    line-height: 0.85;
+    color: var(--gold);
+    opacity: 0.9;
+  }
+  #s9 .total-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    letter-spacing: 0.1em;
+    margin-top: 16px;
+  }
+  #s9 .total-sub {
+    font-size: 16px;
+    color: rgba(245,240,232,0.5);
+    margin-top: 12px;
+    letter-spacing: 0.1em;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+  }
+
+  /* ─── SLIDE 10: CALENDÁRIOS ─── */
+  #s10 { background: #0d0d0d; flex-direction: column; padding: 50px 70px; }
+  .cal-tabs {
+    display: flex; gap: 8px; margin-bottom: 32px;
+  }
+  .cal-tab {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    padding: 10px 24px;
+    border: 1px solid rgba(245,240,232,0.2);
+    cursor: pointer;
+    transition: all 0.25s;
+    background: transparent;
+    color: rgba(245,240,232,0.5);
+  }
+  .cal-tab.active { background: var(--purple); color: var(--white); border-color: var(--purple); }
+
+  .calendar { display: none; width: 100%; max-width: 1100px; }
+  .calendar.show { display: block; }
+
+  .cal-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .cal-header h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+  }
+  .cal-header p { font-size: 13px; color: rgba(245,240,232,0.5); margin-top: 4px; }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-dow {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.4);
+    text-align: center;
+    padding: 8px 0;
+  }
+  .cal-day {
+    min-height: 72px;
+    padding: 8px 6px;
+    border: 1px solid rgba(245,240,232,0.06);
+    font-size: 11px;
+  }
+  .cal-day .day-num {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(245,240,232,0.35);
+    margin-bottom: 4px;
+  }
+  .cal-day .day-content {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .cal-day.empty { background: transparent; border-color: transparent; }
+  .cal-day.type-analysis { background: rgba(61,191,176,0.15); border-color: rgba(61,191,176,0.3); }
+  .cal-day.type-analysis .day-content { color: #3dbfb0; }
+  .cal-day.type-palpite { background: rgba(99,149,220,0.15); border-color: rgba(99,149,220,0.3); }
+  .cal-day.type-palpite .day-content { color: #6395dc; }
+  .cal-day.type-r32 { background: rgba(140,100,200,0.15); border-color: rgba(140,100,200,0.3); }
+  .cal-day.type-r32 .day-content { color: #a07ad4; }
+  .cal-day.type-quarters { background: rgba(200,100,80,0.15); border-color: rgba(200,100,80,0.3); }
+  .cal-day.type-quarters .day-content { color: #d4806a; }
+  .cal-day.type-final { background: rgba(201,168,76,0.2); border-color: rgba(201,168,76,0.4); }
+  .cal-day.type-final .day-content { color: var(--gold-light); }
+  .cal-day.type-star { background: rgba(201,168,76,0.12); border-color: rgba(201,168,76,0.3); }
+  .cal-day.type-star .day-content { color: var(--gold); }
+  .cal-day.br-game .day-num::after { content: ' 🇧🇷'; }
+
+  .cal-legend {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: rgba(245,240,232,0.55);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 2px;
+  }
+
+  /* ─── SLIDES CONCORRÊNCIA ─── */
+  .purple-tag {
+    display: inline-block;
+    background: var(--purple);
+    padding: 5px 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 32px;
+  }
+  .comp-card { padding: 0; }
+  .comp-card-header {
+    background: var(--purple);
+    padding: 12px 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+  }
+  .comp-card-body {
+    padding: 20px;
+    background: rgba(123,47,190,0.07);
+    border: 1px solid rgba(123,47,190,0.25);
+    border-top: none;
+  }
+  .comp-card-body li {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.7);
+    list-style: none;
+    padding-left: 16px;
+    position: relative;
+  }
+  .comp-card-body li::before {
+    content: '•';
+    position: absolute; left: 0;
+    color: var(--purple-light);
+  }
+  /* Mapa de concorrência — tabela */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    max-width: 900px;
+    margin-top: 32px;
+    font-size: 13px;
+  }
+  .comp-table th {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    background: rgba(123,47,190,0.5);
+    padding: 14px 20px;
+    text-align: center;
+    border: 1px solid rgba(123,47,190,0.4);
+  }
+  .comp-table th:first-child { text-align: left; }
+  .comp-table td {
+    padding: 12px 20px;
+    border: 1px solid rgba(245,240,232,0.08);
+    text-align: center;
+  }
+  .comp-table td:first-child {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-align: left;
+    background: rgba(245,240,232,0.03);
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+  }
+  .badge-green { background: #1a7a3a; color: #9effc0; }
+  .badge-yellow { background: #7a5e10; color: #ffd96a; }
+  .badge-red { background: #7a1a1a; color: #ffaaaa; }
+
+  /* ─── SOCIAL MEDIA ─── */
+  #s-social { background: var(--black); }
+  .social-icons { display: flex; gap: 40px; margin-top: 40px; }
+  .social-icon-box {
+    width: 120px; height: 120px;
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+  }
+  .social-tg { background: #0088cc; }
+  .social-ig { background: linear-gradient(135deg, #f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+
+  /* ─── SLIDE 11: CLOSING ─── */
+  #s11 {
+    background: var(--black);
+    text-align: center;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  #s11::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  #s11::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+    animation: pulse 4s ease-in-out 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.5; }
+  }
+  #s11 .closing-label { position: relative; z-index: 2; }
+  #s11 .closing-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 110px);
+    letter-spacing: 0.1em;
+    line-height: 1;
+    position: relative; z-index: 2;
+    margin-top: 8px;
+  }
+  #s11 .closing-italic {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(40px, 7vw, 100px);
+    color: var(--gold);
+    line-height: 0.9;
+    position: relative; z-index: 2;
+  }
+  #s11 .closing-sub {
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    color: rgba(245,240,232,0.4);
+    font-family: 'Bebas Neue', sans-serif;
+    margin-top: 40px;
+    position: relative; z-index: 2;
+  }
+
+  /* PROGRESS BAR */
+  #progress {
+    position: fixed; top: 0; left: 0;
+    height: 2px;
+    background: var(--purple);
+    transition: width 0.4s ease;
+    z-index: 200;
+  }
+
+  /* SLIDE NUMBER */
+  #slide-counter {
+    position: fixed;
+    bottom: 28px; right: 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.3);
+    z-index: 100;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .slide { padding: 40px 24px; }
+    #s3 .grid { grid-template-columns: 1fr; gap: 16px; }
+    #s6 .pillars { grid-template-columns: 1fr; }
+    #s8 .phases-grid { grid-template-columns: repeat(2, 1fr); }
+    #s4 .podium { flex-direction: column; align-items: center; }
+    .podium-item { width: 90%; }
+    .p1 .podium-bar-inner { height: 120px; }
+    .p2 .podium-bar-inner { height: 90px; }
+    .p3 .podium-bar-inner { height: 70px; }
+    .cal-grid { gap: 2px; }
+    .cal-day { min-height: 52px; }
+    #nav-dots { display: none; }
+    #s5 { flex-direction: column; }
+    #s5 .right { padding-left: 0; padding-top: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="slide-counter">01 / 11</div>
+
+<nav id="nav-dots"></nav>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide" id="s1" data-index="0">
+  <div class="overline">Planejamento Editorial Blog H2BET</div>
+  <div class="main-title">COPA DO MUNDO</div>
+  <div class="sub-title">2026</div>
+  <div class="ball">⚽</div>
+</section>
+
+<!-- SLIDE 2: INTRO -->
+<section class="slide" id="s2" data-index="1">
+  <div class="content">
+    <div class="label">Introdução ao Projeto</div>
+    <div class="big">A maior janela de <span>conversão</span> da história.</div>
+    <div class="divider"></div>
+    <p class="body">O maior evento esportivo do ano abre espaço para conversão de leitores em apostadores. O foco em criação de conteúdo para a Copa do Mundo FIFA 2026 visa o ranqueamento orgânico do blog e construção de autoridade no universo de apostas esportivas.</p>
+  </div>
+</section>
+
+<!-- SLIDE 3: NÚMEROS DO MERCADO -->
+<section class="slide" id="s3" data-index="2">
+  <div style="width:100%; max-width:1100px;">
+    <div class="label">Oportunidade de Mercado</div>
+    <div class="headline" style="margin-bottom:40px;">Os números que importam</div>
+    <div class="grid">
+      <div class="stat-card">
+        <div class="number">77%</div>
+        <div class="stat-label">Intenção de Audiência</div>
+        <p class="stat-body">dos brasileiros acompanharão o torneio. Público com altíssima receptividade a análises e palpites qualificados. (Kantar)</p>
+      </div>
+      <div class="stat-card">
+        <div class="number">U$35<span style="font-size:0.4em">bi</span></div>
+        <div class="stat-label">Volume Global</div>
+        <p class="stat-body">em apostas esportivas movimentados em 2022, um salto de 65% em relação a 2018. (Barclays)</p>
+      </div>
+      <div class="stat-card">
+        <div class="number">R$19<span style="font-size:0.4em">bi</span></div>
+        <div class="stat-label">Projeção Brasil 2026</div>
+        <p class="stat-body">de faturamento estimado só no Brasil para apostas na Copa em 2026. 37% dos brasileiros pretendem apostar no evento. (Kantar / Betlaw)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: MERCADOS FAVORITOS -->
+<section class="slide" id="s4" data-index="3">
+  <div style="width:100%; max-width:900px; text-align:center;">
+    <div class="label">Fonte: Kantar</div>
+    <div class="headline">Mercados Favoritos</div>
+    <div class="podium">
+      <div class="podium-item p2">
+        <div class="podium-bar">
+          <div class="podium-bar-inner">
+            <div class="podium-pct">51%</div>
+            <div class="podium-name">APOSTAS EM<br>RESULTADO FINAL</div>
+            <div class="podium-rank" style="color:#888;">2</div>
+          </div>
+        </div>
+      </div>
+      <div class="podium-item p1">
+        <div class="podium-bar">
+          <div class="podium-bar-inner">
+            <div class="podium-pct">18%</div>
+            <div class="podium-name">PALPITE DO<br>CAMPEÃO</div>
+            <div class="podium-rank" style="color:var(--gold);">1</div>
+          </div>
+        </div>
+      </div>
+      <div class="podium-item p3">
+        <div class="podium-bar">
+          <div class="podium-bar-inner">
+            <div class="podium-pct">26%</div>
+            <div class="podium-name">UNDER /<br>OVER</div>
+            <div class="podium-rank" style="color:#7a4a2a;">3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: REGULAMENTAÇÃO -->
+<section class="slide" id="s5" data-index="4">
+  <div class="left rel-wrap">
+    <div class="giant">1ª</div>
+    <div class="label" style="position:relative;z-index:2;margin-bottom:8px;">Fator Regulamentação</div>
+    <div class="reg-text" style="position:relative;z-index:2;">COPA DO MUNDO<br>REGULAMENTADA</div>
+    <div class="label" style="position:relative;z-index:2;margin-top:24px;font-size:13px;color:rgba(245,240,232,0.4);">O Novo Padrão de Exigência</div>
+  </div>
+  <div class="right">
+    <div class="headline" style="font-size:clamp(22px,3vw,38px);margin-bottom:24px;">O que isso quer dizer?</div>
+    <div class="implication">
+      <div class="impl-item">Maior volume de campanhas publicitárias</div>
+      <div class="impl-item" style="margin-top:12px;">Maior volume de apostas</div>
+      <div class="impl-item" style="margin-top:12px;">Mais receita e concorrência acirrada</div>
+      <div class="impl-item" style="margin-top:12px;">Conteúdo qualificado se torna diferencial decisivo</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: MOTOR EDITORIAL -->
+<section class="slide" id="s6" data-index="5">
+  <div style="width:100%; max-width:1000px; text-align:center;">
+    <div class="label">Motor de Conversão</div>
+    <div class="headline">Editorial</div>
+    <p class="body" style="margin:16px auto 0; text-align:center;">Cada conteúdo publicado deve ser um gatilho analítico. Só publicamos se a pauta responder ao menos uma diretriz:</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="icon">📚</div>
+        <div class="pillar-title">Educação</div>
+        <p>Ajuda o cliente a entender melhor a formação de Odds e os mercados disponíveis?</p>
+      </div>
+      <div class="pillar">
+        <div class="icon">📊</div>
+        <div class="pillar-title">Fundamentação</div>
+        <p>Gera insumo estatístico ou tático para um palpite mais seguro e embasado?</p>
+      </div>
+      <div class="pillar">
+        <div class="icon">⚡</div>
+        <div class="pillar-title">Ação</div>
+        <p>Cria uma razão concreta e imediata para apostar agora?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: ANÁLISE DA CONCORRÊNCIA — CATEGORIAS -->
+<section class="slide" id="s7b" data-index="6">
+  <div style="width:100%; max-width:900px;">
+    <div class="headline" style="margin-bottom:8px;">Análise da Concorrência</div>
+    <div class="purple-tag">2 categorias analisadas</div>
+    <div style="display:flex; gap:40px; margin-top:16px;">
+      <div style="flex:1; border:2px solid var(--purple); padding:40px 32px; text-align:center;">
+        <svg width="64" height="64" viewBox="0 0 64 64" style="margin-bottom:20px;" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="32,4 60,20 60,44 32,60 4,44 4,20" fill="rgba(123,47,190,0.3)" stroke="#a855f7" stroke-width="2"/>
+          <text x="32" y="36" text-anchor="middle" font-size="22" fill="#f5f0e8">📝</text>
+        </svg>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.12em;color:var(--purple-light);margin-bottom:12px;">Sites de Apostas</div>
+        <p style="font-size:14px;color:rgba(245,240,232,0.6);line-height:1.6;">com blog / conteúdo editorial</p>
+      </div>
+      <div style="flex:1; border:2px solid var(--purple); padding:40px 32px; text-align:center;">
+        <svg width="64" height="64" viewBox="0 0 64 64" style="margin-bottom:20px;" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="32,4 60,20 60,44 32,60 4,44 4,20" fill="rgba(123,47,190,0.3)" stroke="#a855f7" stroke-width="2"/>
+          <text x="32" y="36" text-anchor="middle" font-size="22" fill="#f5f0e8">📰</text>
+        </svg>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.12em;color:var(--purple-light);margin-bottom:12px;">Portal de Notícias</div>
+        <p style="font-size:14px;color:rgba(245,240,232,0.6);line-height:1.6;">esportivas com conteúdo de apostas integrado</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: SITES DE APOSTAS -->
+<section class="slide" id="s8b" data-index="7">
+  <div style="width:100%; max-width:1100px;">
+    <div class="label">Categoria 1</div>
+    <div class="headline" style="margin-bottom:4px;">Sites de Apostas</div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3vw,38px);color:rgba(245,240,232,0.6);margin-bottom:32px;">Com Blog / Conteúdo Editorial</div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-card-header">Betesporte</div>
+        <div class="comp-card-body">
+          <ul>
+            <li>Possui categoria para Copa do Mundo 2026</li>
+            <li>Guia de mercados, Odds, Estratégias</li>
+            <li>Análises e projeções</li>
+            <li>Gestão de banca</li>
+          </ul>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-card-header">Betano</div>
+        <div class="comp-card-body">
+          <ul>
+            <li>Palpites das partidas e repescagem</li>
+            <li>Hardnews sobre sorteios e fase de grupos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-card-header">Sportingbet</div>
+        <div class="comp-card-body">
+          <ul>
+            <li>Possui categoria para Copa do Mundo 2026</li>
+            <li>Odds, palpites e onde assistir</li>
+            <li>Repescagem e amistosos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: PORTAL DE NOTÍCIAS -->
+<section class="slide" id="s9b" data-index="8">
+  <div style="width:100%; max-width:1100px;">
+    <div class="label">Categoria 2</div>
+    <div class="headline" style="margin-bottom:4px;">Portal de Notícias</div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3vw,38px);color:rgba(245,240,232,0.6);margin-bottom:32px;">Com Conteúdo de Apostas</div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-card-header">Lance!</div>
+        <div class="comp-card-body">
+          <ul>
+            <li>Possui categoria para Copa do Mundo 2026</li>
+            <li>Simulador de resultado</li>
+            <li>Escalações</li>
+            <li>Cobertura editorial</li>
+          </ul>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-card-header">Trivela</div>
+        <div class="comp-card-body">
+          <ul>
+            <li>Cobertura 90% editorial</li>
+            <li>Palpites e onde assistir</li>
+            <li>Código de indicação para BET365, KTO e Superbet</li>
+          </ul>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-card-header">Sportytrader</div>
+        <div class="comp-card-body">
+          <ul>
+            <li>Possui categoria para Palpites Copa do Mundo 2026</li>
+            <li>Matéria geral com subtítulos de quem vai ganhar, previsões e odds</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: MAPA DE CONCORRÊNCIA -->
+<section class="slide" id="s10b" data-index="9">
+  <div style="width:100%; max-width:1000px;">
+    <div class="label">Visão Geral</div>
+    <div class="headline" style="margin-bottom:4px;">Mapa de</div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(28px,4vw,56px);color:rgba(245,240,232,0.7);margin-bottom:8px;">Concorrência</div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Veículo</th>
+          <th>Qualidade Editorial</th>
+          <th>Foco em Apostas</th>
+          <th>Frequência Copa 2026</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Betesporte</td>
+          <td><span class="badge badge-green">Alta</span></td>
+          <td><span class="badge badge-green">Alto</span></td>
+          <td><span class="badge badge-green">Alta</span></td>
+        </tr>
+        <tr>
+          <td>Betano</td>
+          <td><span class="badge badge-red">Baixa</span></td>
+          <td><span class="badge badge-yellow">Médio</span></td>
+          <td><span class="badge badge-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td>Sportingbet</td>
+          <td><span class="badge badge-green">Alta</span></td>
+          <td><span class="badge badge-green">Alto</span></td>
+          <td><span class="badge badge-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td>Lance!</td>
+          <td><span class="badge badge-green">Alta</span></td>
+          <td><span class="badge badge-green">Alto</span></td>
+          <td><span class="badge badge-green">Alta</span></td>
+        </tr>
+        <tr>
+          <td>Trivela</td>
+          <td><span class="badge badge-green">Alta</span></td>
+          <td><span class="badge badge-yellow">Médio</span></td>
+          <td><span class="badge badge-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td>Sportytrader</td>
+          <td><span class="badge badge-green">Alta</span></td>
+          <td><span class="badge badge-red">Baixo</span></td>
+          <td><span class="badge badge-yellow">Média</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SLIDE 11: FUNIL -->
+<section class="slide" id="s7" data-index="10">
+  <div style="width:100%; max-width:1000px;">
+    <div class="label">Engenharia do Palpite</div>
+    <div class="headline" style="margin-bottom:8px;">Nosso Funil</div>
+    <div class="funnel-wrap">
+      <!-- SVG funnel shape -->
+      <div class="funnel-svg">
+        <svg width="100%" viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- Layer 1: AQUISIÇÃO — widest -->
+          <polygon points="10,10 330,10 290,100 50,100" fill="#3dbfb0" opacity="0.92"/>
+          <text x="170" y="62" text-anchor="middle" dominant-baseline="central"
+            font-family="'Bebas Neue', sans-serif" font-size="22" letter-spacing="3" fill="#081c1a">AQUISIÇÃO</text>
+
+          <!-- Layer 2: AUTORIDADE -->
+          <polygon points="50,106 290,106 258,196 82,196" fill="#2a9e95" opacity="0.92"/>
+          <text x="170" y="158" text-anchor="middle" dominant-baseline="central"
+            font-family="'Bebas Neue', sans-serif" font-size="20" letter-spacing="3" fill="#071a18">AUTORIDADE</text>
+
+          <!-- Layer 3: CONVERSÃO -->
+          <polygon points="82,202 258,202 230,292 110,292" fill="#1c7e80" opacity="0.92"/>
+          <text x="170" y="254" text-anchor="middle" dominant-baseline="central"
+            font-family="'Bebas Neue', sans-serif" font-size="19" letter-spacing="3" fill="#f5f0e8">CONVERSÃO</text>
+
+          <!-- Layer 4: RETENÇÃO — narrowest -->
+          <polygon points="110,298 230,298 205,388 135,388" fill="#3a5fa0" opacity="0.95"/>
+          <text x="170" y="350" text-anchor="middle" dominant-baseline="central"
+            font-family="'Bebas Neue', sans-serif" font-size="17" letter-spacing="3" fill="#c9d8f5">RETENÇÃO</text>
+
+          <!-- Bottom tip -->
+          <polygon points="135,393 205,393 170,415" fill="#2e4d88" opacity="0.95"/>
+
+          <!-- Connector lines to labels (right side) -->
+          <line x1="330" y1="55"  x2="338" y2="55"  stroke="rgba(245,240,232,0.2)" stroke-width="1"/>
+          <line x1="290" y1="151" x2="338" y2="151" stroke="rgba(245,240,232,0.2)" stroke-width="1"/>
+          <line x1="258" y1="247" x2="338" y2="247" stroke="rgba(245,240,232,0.2)" stroke-width="1"/>
+          <line x1="230" y1="343" x2="338" y2="343" stroke="rgba(245,240,232,0.2)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- Labels -->
+      <div class="funnel-labels">
+        <div class="fl-item">
+          <div class="fl-dot" style="background:#3dbfb0;"></div>
+          <div>
+            <div class="fl-title">Aquisição</div>
+            <div class="fl-body">Explicar fase de grupos, como funcionam as apostas na Copa e assuntos relacionados. Conteúdo educativo de topo de funil.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot" style="background:#2a9e95;"></div>
+          <div>
+            <div class="fl-title">Autoridade</div>
+            <div class="fl-body">Aprofundamento técnico em tipos de apostas, mercados específicos e análise tática de seleções.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot" style="background:#1c7e80;"></div>
+          <div>
+            <div class="fl-title">Conversão</div>
+            <div class="fl-body">CTAs diretos, palpites direcionados para jogos específicos com odds recomendadas e raciocínio claro.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot" style="background:#3a5fa0;"></div>
+          <div>
+            <div class="fl-title">Retenção</div>
+            <div class="fl-body">Análise de resultados pós-jogo, convertendo o palpite pontual em hábito de aposta recorrente.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 12: FASES & NÚMEROS -->
+<section class="slide" id="s8" data-index="11">
+  <div style="width:100%; max-width:1100px;">
+    <div class="label">Volume de Produção por Fase</div>
+    <div class="headline" style="margin-bottom:8px;">Estrutura de Conteúdo</div>
+    <div class="phases-grid">
+      <div class="phase-card">
+        <div class="phase-name">Fase de Grupos</div>
+        <div class="phase-big">103</div>
+        <div class="phase-sub">
+          <span>73 palpites</span>
+          <span>30 estatísticas</span>
+          <span style="color:rgba(245,240,232,0.35);margin-top:6px;">48 seleções · 72 partidas</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-name">Rodada de 32</div>
+        <div class="phase-big">19</div>
+        <div class="phase-sub">
+          <span>13 palpites</span>
+          <span>6 estatísticas</span>
+          <span style="color:rgba(245,240,232,0.35);margin-top:6px;">32 seleções</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-name">Oitavas de Final</div>
+        <div class="phase-big">13</div>
+        <div class="phase-sub">
+          <span>9 palpites</span>
+          <span>4 estatísticas</span>
+          <span style="color:rgba(245,240,232,0.35);margin-top:6px;">16 seleções · 8 jogos</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-name">Quartas de Final</div>
+        <div class="phase-big">9</div>
+        <div class="phase-sub">
+          <span>5 palpites</span>
+          <span>4 estatísticas</span>
+          <span style="color:rgba(245,240,232,0.35);margin-top:6px;">8 equipes · 4 partidas</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-name">Semi + Final</div>
+        <div class="phase-big">7</div>
+        <div class="phase-sub">
+          <span>4 palpites</span>
+          <span>3 estatísticas</span>
+          <span style="color:rgba(245,240,232,0.35);margin-top:6px;">Semi + 3º + Final</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 13: TOTAL -->
+<section class="slide" id="s9" data-index="12">
+  <div class="label closing-label">No Total</div>
+  <div class="total-num">150+</div>
+  <div class="total-label">Matérias Publicadas</div>
+  <div class="total-sub">EM MENOS DE 100 DIAS</div>
+</section>
+
+<!-- SLIDE 14: CALENDÁRIOS -->
+<section class="slide" id="s10" data-index="13">
+  <div style="width:100%;max-width:1100px;">
+    <div class="label">Calendário Editorial</div>
+    <div class="headline" style="margin-bottom:24px;">Cronograma de Publicações</div>
+    <div class="cal-tabs">
+      <button class="cal-tab active" onclick="showCal('maio')">Maio 2026</button>
+      <button class="cal-tab" onclick="showCal('junho')">Junho 2026</button>
+      <button class="cal-tab" onclick="showCal('julho')">Julho 2026</button>
+    </div>
+
+    <!-- MAIO -->
+    <div class="calendar show" id="cal-maio">
+      <div class="cal-header"><h3>MAIO 2026</h3><p>Pré-Copa — Meio / Fundo de funil</p></div>
+      <div class="cal-grid">
+        <div class="cal-dow">Dom</div><div class="cal-dow">Seg</div><div class="cal-dow">Ter</div><div class="cal-dow">Qua</div><div class="cal-dow">Qui</div><div class="cal-dow">Sex</div><div class="cal-dow">Sáb</div>
+        <!-- week 1 -->
+        <div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div>
+        <div class="cal-day type-analysis"><div class="day-num">1</div><div class="day-content">Mercado ambas marcam</div></div>
+        <div class="cal-day"><div class="day-num">2</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">3</div><div class="day-content">Over/Under em seleções</div></div>
+        <!-- week 2 -->
+        <div class="cal-day"><div class="day-num">4</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">5</div><div class="day-content">Como identificar valor em odds</div></div>
+        <div class="cal-day"><div class="day-num">6</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">7</div><div class="day-content">Gestão de banca na Copa</div></div>
+        <div class="cal-day"><div class="day-num">8</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">9</div><div class="day-content">Apostas recreat. x impulsivas</div></div>
+        <div class="cal-day"><div class="day-num">10</div></div>
+        <!-- week 3 -->
+        <div class="cal-day type-analysis"><div class="day-num">11</div><div class="day-content">Estratégia de palpites</div></div>
+        <div class="cal-day"><div class="day-num">12</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">13</div><div class="day-content">Escalações e palpites</div></div>
+        <div class="cal-day"><div class="day-num">14</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">15</div><div class="day-content">Mudanças táticas e odds</div></div>
+        <div class="cal-day"><div class="day-num">16</div></div>
+        <div class="cal-day"><div class="day-num">17</div></div>
+        <!-- week 4 -->
+        <div class="cal-day"><div class="day-num">18</div></div>
+        <div class="cal-day"><div class="day-num">19</div></div>
+        <div class="cal-day"><div class="day-num">20</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">21</div><div class="day-content">Histórico recente favoritas</div></div>
+        <div class="cal-day"><div class="day-num">22</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">23</div><div class="day-content">Treinadores que marcarão a Copa</div></div>
+        <div class="cal-day"><div class="day-num">24</div></div>
+        <!-- week 5 -->
+        <div class="cal-day"><div class="day-num">25</div></div>
+        <div class="cal-day"><div class="day-num">26</div></div>
+        <div class="cal-day"><div class="day-num">27</div></div>
+        <div class="cal-day"><div class="day-num">28</div></div>
+        <div class="cal-day"><div class="day-num">29</div></div>
+        <div class="cal-day"><div class="day-num">30</div></div>
+        <div class="cal-day type-star"><div class="day-num">31</div><div class="day-content">Guia fase de grupos ★</div></div>
+      </div>
+      <div class="cal-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(61,191,176,0.5);"></div>Análise / Estratégia</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(201,168,76,0.5);"></div>Conteúdo Âncora ★</div>
+      </div>
+    </div>
+
+    <!-- JUNHO -->
+    <div class="calendar" id="cal-junho">
+      <div class="cal-header"><h3>JUNHO 2026</h3><p>Fase de grupos — Fundo de funil · Conversão ao vivo</p></div>
+      <div class="cal-grid">
+        <div class="cal-dow">Dom</div><div class="cal-dow">Seg</div><div class="cal-dow">Ter</div><div class="cal-dow">Qua</div><div class="cal-dow">Qui</div><div class="cal-dow">Sex</div><div class="cal-dow">Sáb</div>
+        <div class="cal-day type-analysis"><div class="day-num">1</div><div class="day-content">Grupos mais difíceis</div></div>
+        <div class="cal-day"><div class="day-num">2</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">3</div><div class="day-content">1ª rodada: o que observar</div></div>
+        <div class="cal-day"><div class="day-num">4</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">5</div><div class="day-content">Saldo de gols e desempate</div></div>
+        <div class="cal-day"><div class="day-num">6</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">7</div><div class="day-content">Classificação Copa 2026</div></div>
+        <div class="cal-day"><div class="day-num">8</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">9</div><div class="day-content">Apostas recreat. x impulsivas</div></div>
+        <div class="cal-day"><div class="day-num">10</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">11</div><div class="day-content">Palpites 2 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">12</div><div class="day-content">Palpites 2 jogos</div></div>
+        <div class="cal-day type-palpite br-game"><div class="day-num">13</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">14</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">15</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">16</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">17</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">18</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite br-game"><div class="day-num">19</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">20</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">21</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">22</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">23</div><div class="day-content">Palpites 4 jogos</div></div>
+        <div class="cal-day type-palpite br-game"><div class="day-num">24</div><div class="day-content">Palpites 6 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">25</div><div class="day-content">Palpites 6 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">26</div><div class="day-content">Palpites 6 jogos</div></div>
+        <div class="cal-day type-palpite"><div class="day-num">27</div><div class="day-content">Palpites 6 jogos</div></div>
+        <div class="cal-day type-r32"><div class="day-num">28</div><div class="day-content">Palpites R32 início</div></div>
+        <div class="cal-day"><div class="day-num">29</div></div>
+        <div class="cal-day"><div class="day-num">30</div></div>
+      </div>
+      <div class="cal-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(61,191,176,0.5);"></div>Análise / Estratégia</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(99,149,220,0.5);"></div>Palpites de Partidas</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(140,100,200,0.5);"></div>Mata-mata (R32)</div>
+        <div class="legend-item">🇧🇷 = Jogo do Brasil</div>
+      </div>
+    </div>
+
+    <!-- JULHO -->
+    <div class="calendar" id="cal-julho">
+      <div class="cal-header"><h3>JULHO 2026</h3><p>Mata-mata completo — R32 · Oitavas · Quartas · Semi · Final</p></div>
+      <div class="cal-grid">
+        <div class="cal-dow">Dom</div><div class="cal-dow">Seg</div><div class="cal-dow">Ter</div><div class="cal-dow">Qua</div><div class="cal-dow">Qui</div><div class="cal-dow">Sex</div><div class="cal-dow">Sáb</div>
+        <div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div>
+        <div class="cal-day type-r32"><div class="day-num">1</div><div class="day-content">Palpites R32</div></div>
+        <div class="cal-day type-r32"><div class="day-num">2</div><div class="day-content">Palpites R32</div></div>
+        <div class="cal-day type-r32"><div class="day-num">3</div><div class="day-content">Palpites R32</div></div>
+        <div class="cal-day type-r32"><div class="day-num">4</div><div class="day-content">Palpites R32</div></div>
+        <div class="cal-day type-r32"><div class="day-num">5</div><div class="day-content">Palpites R32</div></div>
+        <div class="cal-day type-quarters"><div class="day-num">6</div><div class="day-content">Palpites Quartas</div></div>
+        <div class="cal-day type-quarters"><div class="day-num">7</div><div class="day-content">Palpites Quartas</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">8</div><div class="day-content">Análise semifinais</div></div>
+        <div class="cal-day type-final"><div class="day-num">9</div><div class="day-content">Palpites Semifinal 1</div></div>
+        <div class="cal-day type-final"><div class="day-num">10</div><div class="day-content">Palpites Semifinal 2</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">11</div><div class="day-content">Análise 3º lugar</div></div>
+        <div class="cal-day type-final"><div class="day-num">12</div><div class="day-content">Palpites 3º lugar</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">13</div><div class="day-content">Expectativas da final</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">14</div><div class="day-content">Histórico finais de Copa</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">15</div><div class="day-content">Jogadores decisivos</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">16</div><div class="day-content">Psicologia x mercados</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">17</div><div class="day-content">Análise tática finalistas</div></div>
+        <div class="cal-day type-star"><div class="day-num">18</div><div class="day-content">Palpites Final ★</div></div>
+        <div class="cal-day type-analysis"><div class="day-num">19</div><div class="day-content">Análise final — o que as odds</div></div>
+        <div class="cal-day"><div class="day-num">20</div></div>
+        <div class="cal-day"><div class="day-num">21</div></div>
+        <div class="cal-day"><div class="day-num">22</div></div>
+        <div class="cal-day"><div class="day-num">23</div></div>
+        <div class="cal-day"><div class="day-num">24</div></div>
+        <div class="cal-day"><div class="day-num">25</div></div>
+      </div>
+      <div class="cal-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(140,100,200,0.5);"></div>R32</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(200,100,80,0.5);"></div>Quartas de Final</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(201,168,76,0.4);"></div>Semi + 3º + Final</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(61,191,176,0.5);"></div>Análise / Contexto</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(201,168,76,0.6);"></div>Conteúdo Âncora ★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 15: SOCIAL MEDIA -->
+<section class="slide" id="s-social" data-index="14">
+  <div style="width:100%; max-width:900px; display:flex; align-items:center; gap:80px;">
+    <div style="flex:1;">
+      <div class="label">Distribuição de Conteúdo</div>
+      <div class="headline" style="margin-bottom:4px;">Integração com</div>
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(28px,4.5vw,64px);color:rgba(245,240,232,0.75);margin-bottom:32px;">Social Media</div>
+      <div style="border-left:3px solid var(--purple);padding-left:24px;">
+        <p style="font-size:15px;line-height:1.8;color:rgba(245,240,232,0.7);">Compartilhamento do link das matérias de palpites nos canais do <strong style="color:var(--white);">Telegram</strong> e <strong style="color:var(--white);">Instagram</strong> no dia dos jogos.</p>
+        <p style="font-size:15px;line-height:1.8;color:rgba(245,240,232,0.7);margin-top:12px;">Odds interessantes incluídas diretamente no corpo da mensagem para máxima conversão.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <div class="social-icon-box social-tg">✈</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.1em;">Telegram</div>
+          <div style="font-size:13px;color:rgba(245,240,232,0.5);">Canal de palpites diários</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px;">
+        <div class="social-icon-box social-ig" style="background:#cc2366;">📸</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.1em;">Instagram</div>
+          <div style="font-size:13px;color:rgba(245,240,232,0.5);">Distribuição nos dias de jogos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 16: CLOSING -->
+<section class="slide" id="s11" data-index="15">
+  <div class="label closing-label" style="letter-spacing:0.4em;">H2Bet — Copa do Mundo 2026</div>
+  <div class="closing-big">TOCA E</div>
+  <div class="closing-italic">joga.</div>
+  <div class="closing-sub">Mais de 150 matérias · Menos de 100 dias · Máxima conversão</div>
+<div class="closing-sub">.planejamento editorial por Jade Lourenção.</div>
+</section>
+
+
+ 
+<script>
+  // NAV DOTS
+  const slides = document.querySelectorAll('.slide');
+  const navDots = document.getElementById('nav-dots');
+  const progressBar = document.getElementById('progress');
+  const counter = document.getElementById('slide-counter');
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => slides[i].scrollIntoView({ behavior: 'smooth' }));
+    navDots.appendChild(dot);
+  });
+
+  // INTERSECTION OBSERVER
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const idx = parseInt(entry.target.dataset.index);
+        document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+        progressBar.style.width = ((idx + 1) / slides.length * 100) + '%';
+        counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  slides.forEach(s => obs.observe(s));
+
+  // CALENDAR TABS
+  function showCal(month) {
+    document.querySelectorAll('.calendar').forEach(c => c.classList.remove('show'));
+    document.querySelectorAll('.cal-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('cal-' + month).classList.add('show');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
